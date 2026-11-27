@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>കേരളം – ഡിജിറ്റൽ പോർട്ടൽ (Redesign)</title>
+<meta name="description" content="Explore digital government services, public updates, citizen resources, and initiatives through the Kerala digital portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#ffffff;--surface:#fff;--ink:#14161c;--muted:#555b68;--line:#e3e6ec;
+  --blue:#1739b8;--blue-2:#2e57e6;--tint:#b3c2ff;--soft:#eaeefc;--ok:#2fb344;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:#ffffff}
+body{margin:0;background:#ffffff;color:var(--ink);font-family:Inter,"Noto Sans Malayalam",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.brand i::after{content:"";width:12px;height:12px;border-radius:3px;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/6px 6px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:999px;font-size:.92rem;color:var(--muted);white-space:nowrap;transition:.2s}
+nav a:hover{background:var(--soft);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--blue);color:#fff;transition:transform .2s,background .2s}
+.btn:hover{background:var(--blue-2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.hero-card{background:var(--surface);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;overflow:hidden;border:1px solid var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pill{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;background:var(--bg);color:var(--muted)}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.3rem);font-weight:700;max-width:16ch}
+.hero p{color:var(--muted);max-width:52ch;margin:20px 0 28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.art{position:relative;aspect-ratio:1;max-width:420px;margin-inline:auto;width:100%}
+.disc{position:absolute;inset:6%;border-radius:50%;background:var(--tint)}
+.win{position:absolute;left:0;right:14%;top:26%;background:var(--surface);border-radius:16px;box-shadow:0 18px 40px rgba(23,57,184,.18);overflow:hidden}
+.win b{display:block;height:34px;background:var(--blue)}
+.row{display:flex;align-items:center;gap:10px;padding:13px 16px;border-top:1px solid var(--line)}
+.row s{width:16px;height:16px;border-radius:5px;background:var(--line)}
+.row span{flex:1;height:8px;border-radius:6px;background:var(--line)}
+.chip{position:absolute;right:0;top:12%;background:var(--surface);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(23,57,184,.2);font-size:.8rem;min-width:150px}
+.chip div{display:flex;align-items:center;gap:8px;margin-top:8px}
+.chip div::before{content:"✓";width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:10px;display:grid;place-items:center}
+.chip div span{flex:1;height:6px;border-radius:5px;background:var(--line)}
+.bell{position:absolute;left:-2%;bottom:14%;width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:26px}
+@media(max-width:860px){.hero-card{grid-template-columns:1fr;padding:32px 24px}}
+
+/* feature pair */
+section{padding:40px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tile{border-radius:24px;min-height:380px;padding:40px;position:relative;overflow:hidden;display:flex}
+.tile.blue{background:var(--blue);color:#fff;align-items:center;justify-content:center;text-align:center}
+.tile.blue p{font-size:1.2rem;font-weight:500;max-width:30ch;margin:0}
+.tile.blue .globe{position:absolute;left:-8%;bottom:-38%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff 2.2px,transparent 2.6px) 0 0/13px 13px;opacity:.95;-webkit-mask:radial-gradient(circle,#000 62%,transparent 63%);mask:radial-gradient(circle,#000 62%,transparent 63%)}
+.tile.light{background:var(--surface);border:1px solid var(--line);align-items:flex-end}
+.tile.light p{margin:0;color:var(--muted)}
+.shield{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:110px;height:128px;background:linear-gradient(145deg,var(--blue-2),var(--blue));clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%);display:grid;place-items:center;font-size:42px;color:#fff}
+@media(max-width:860px){.pair{grid-template-columns:1fr}.tile{min-height:320px;padding:28px}}
+
+/* section head */
+.sh{text-align:center;margin-bottom:32px}
+.sh h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.sh p{color:var(--muted);margin:8px 0 0}
+
+/* news + feature */
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px}
+.card h2{font-size:1.5rem;margin-bottom:12px}
+.card .meta{font-size:.82rem;color:var(--muted);margin-top:14px}
+.leaders{display:grid;gap:14px;margin-top:20px}
+.leader{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.leader i{width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-style:normal;font-weight:700}
+.leader small{color:var(--muted);display:block}
+.news{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:4px}
+.news li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem}
+.news li::before{content:"✦";color:var(--blue-2)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.svc:hover{transform:translateY(-6px);border-color:var(--blue-2)}
+.svc i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--blue);margin-bottom:16px;font-style:normal;font-size:20px}
+.svc h3{font-size:1.05rem;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.svc a{color:var(--blue);font-weight:600;font-size:.9rem}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ach div{background:var(--blue);color:#fff;border-radius:22px;padding:28px;min-height:170px;display:flex;align-items:flex-end;font-weight:500}
+.ach div:nth-child(2){background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:860px){.ach{grid-template-columns:1fr}}
+
+footer{margin-top:48px;background:#14161c;color:#c9cedb;padding:56px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h2{color:#fff;margin:0 0 12px}
+footer a{display:block;padding:3px 0;color:#c9cedb}
+footer a:hover{color:#fff}
+footer small{display:block;margin-top:32px;color:#8e95a6}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:rgba(10,14,35,.6);backdrop-filter:blur(6px)}
+.overlay.open{display:grid}
+.modal{background:var(--surface);border-radius:26px;padding:36px;width:100%;max-width:440px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal .x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.modal h2{font-size:1.5rem;margin:6px 0 8px}
+.modal p{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.modal label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+.modal input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.modal input:focus{outline:2px solid var(--blue-2);border-color:transparent}
+.err{color:#d63b3b;font-size:.82rem;min-height:1.2em;margin-top:4px}
+.modal .btn{width:100%;justify-content:center;margin-top:18px}
+.ok{text-align:center;padding:20px 0;display:none}
+.ok b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><i></i>കേരളം</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#top">ഹോം</a></li><li><a href="#govt">സർക്കാർ</a></li><li><a href="#services">ഇ-സേവനം</a></li>
+      <li><a href="#achievements">നേട്ടങ്ങൾ</a></li><li><a href="#contact">ബന്ധപ്പെടുക</a></li>
+    </ul></nav>
+    <button class="btn" data-open>നോട്ടിഫിക്കേഷൻ</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-card">
+      <div>
+        <div class="pills"><span class="pill on">ഇ-ഗവേണൻസ്</span><span class="pill">ഡിജിറ്റൽ സാക്ഷരത</span><span class="pill">സൈബർ പ്രതിരോധം</span><span class="pill">പൗരസേവനം</span></div>
+        <h1>അക്ഷയ @ 25: ഇ-സാക്ഷരതയിൽ നിന്ന് ഡിജിറ്റൽ ഭരണനിർവഹണത്തിലേക്ക്</h1>
+        <p>2002 നവംബർ 18-ന് മലപ്പുറം ജില്ലയിൽ പൈലറ്റായി തുടങ്ങിയ അക്ഷയ, ഇന്ന് സംസ്ഥാനത്തിന്റെ പ്രധാന ഇ-ഗവേണൻസ് സേവനശൃംഖലയാണ്.</p>
+        <div class="actions"><a class="btn" href="#services">സേവനങ്ങൾ കാണുക</a><button class="btn ghost" data-open>അപ്ഡേറ്റുകൾ നേടുക</button></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="disc"></div>
+        <div class="win"><b></b>
+          <div class="row"><s></s><span></span></div><div class="row"><s></s><span></span></div><div class="row"><s></s><span></span></div><div class="row"><s></s><span></span></div>
+        </div>
+        <div class="chip">Monitoring<div><span></span></div><div><span></span></div><div><span></span></div></div>
+        <div class="bell">🔔</div>
+      </div>
+    </div>
+  </div>
+
+  <section><div class="wrap pair">
+    <div class="tile blue"><p>ഡിജിറ്റൽ ഉൾക്കൊള്ളൽ ഉറപ്പാക്കുന്ന, 25 വർഷത്തെ പൗരകേന്ദ്രിത സേവനശൃംഖല.</p></div>
+    <div class="tile light"><div class="shield">🔒</div><p>സർക്കാർ സേവനങ്ങൾ ലളിതമായും സുതാര്യമായും എല്ലാ ജനങ്ങളിലേക്കും എത്തിക്കുന്ന ഏകജാലക സംവിധാനം — എപ്പോഴും ലഭ്യം.</p></div>
+  </div></section>
+
+  <section id="govt"><div class="wrap split">
+    <div class="card">
+      <h2>പുതിയ വാർത്തകൾ</h2>
+      <ul class="news">
+        <li>ഇ-ഗവേണൻസ് അവാർഡ്: നാമനിർദേശം ക്ഷണിച്ചു</li>
+        <li>എ.പി.ജെ. അബ്ദുൽ കലാം സ്‌കോളർഷിപ്പ്: തീയതി നീട്ടി</li>
+        <li>IFFK ഡെലിഗേറ്റ് രജിസ്ട്രേഷൻ ആരംഭിച്ചു</li>
+        <li>ബയോമെട്രിക് മസ്റ്ററിംഗ് പൂർത്തിയാക്കണം</li>
+        <li>ഭരണഘടനാ ദിനാചരണം നവംബർ 26ന്</li>
+      </ul>
+      <div class="meta">അവസാനമായി അപ്ഡേറ്റ് ചെയ്തത്: 17-11-2026</div>
+    </div>
+    <div class="card">
+      <h2>സർക്കാർ</h2>
+      <div class="leaders">
+        <div class="leader"><i>ഗ</i><div><small>ഗവർണർ</small>ശ്രീ. ഓം പ്രകാശ് മാഥുർ</div></div>
+        <div class="leader"><i>മു</i><div><small>മുഖ്യമന്ത്രി</small>ശ്രീ വി. ഡി. സതീശൻ</div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="services"><div class="wrap">
+    <div class="sh"><h2>ഇ-സേവനങ്ങൾ</h2><p>എല്ലാ സേവനങ്ങൾക്കും ഒരൊറ്റ ജാലകം</p></div>
+    <div class="grid">
+      <div class="svc"><i>🏛</i><h3>നമ്മുടെ കേരളം</h3><p>ഇ-സേവനങ്ങൾക്കുള്ള ഏകജാലക സംവിധാനം</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>📊</i><h3>സേവനങ്ങൾ ഡാഷ്ബോർഡ്</h3><p>അപേക്ഷ തീർപ്പാക്കുന്നതിലെ വകുപ്പുകളുടെ മികവ്</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>📄</i><h3>ഡോക്യുമെന്റ് പോർട്ടൽ</h3><p>ഉത്തരവുകൾ, സർക്കുലർ, വിജ്ഞാപനങ്ങൾ</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>📌</i><h3>നോട്ടീസ് ബോർഡ്</h3><p>ദർഘാസുകൾ, പ്രഖ്യാപനങ്ങൾ, അറിയിപ്പുകൾ</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>🤝</i><h3>സാമൂഹിക സന്നദ്ധ സേന</h3><p>സന്നദ്ധസേന പ്രവർത്തകരായി രജിസ്റ്റർ ചെയ്യുക</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>🔤</i><h3>മലയാളം പഠിക്കാം</h3><p>ഇന്ററാക്ടീവ് ഗെയിം ടൂളുകളിലൂടെ</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>💬</i><h3>പരാതി പരിഹാര പോർട്ടൽ</h3><p>മുഖ്യമന്ത്രിയുടെ പൊതുജന പരാതി പരിഹാര സംവിധാനം</p><a href="#">പോർട്ടൽ സന്ദർശിക്കുക</a></div>
+      <div class="svc"><i>🛡</i><h3>സൈബർ പ്രതിരോധം</h3><p>ഡിജിറ്റൽ സുരക്ഷയ്ക്കുള്ള 24x7 നിരീക്ഷണം</p><a href="#">കൂടുതൽ അറിയുക</a></div>
+    </div>
+  </div></section>
+
+  <section id="achievements"><div class="wrap">
+    <div class="sh"><h2>നേട്ടങ്ങൾ</h2></div>
+    <div class="ach">
+      <div>മിഷൻ സമുദ്ര: വിഴിഞ്ഞം തുറമുഖം വഴി ആദ്യ പ്രധാന ഇറക്കുമതി ചരക്കുനീക്കം കോട്ടയം പോർട്ടിലേക്ക്</div>
+      <div>ഡിജിറ്റലായി മോട്ടോര്‍ തൊഴിലാളി ക്ഷേമനിധി ബോര്‍ഡ്: മൊബൈല്‍ ആപ്പിന് വൻ സ്വീകാര്യത</div>
+      <div>വിഴിഞ്ഞം അന്താരാഷ്ട്ര തുറമുഖം പുതിയ വാണിജ്യഘട്ടത്തിലേക്ക്</div>
+    </div>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div><h2>ബന്ധപ്പെടുക</h2>വൃന്ദാവൻ ഗാർഡൻസ്, പട്ടം പി. ഒ.<br>തിരുവനന്തപുരം - 695004<br>ടെലഫോൺ: +91 471 2525444, 2525430</div>
+    <div><h2>സർക്കാർ ലിങ്കുകൾ</h2><a href="#">കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ</a><a href="#">ടെൿനോപാർക്ക്</a><a href="#">ഐ.ടി. മിഷൻ</a></div>
+    <div><h2>വിവരങ്ങൾ</h2><a href="#">സ്വകാര്യതാ നയം</a><a href="#">നിരാകരണം</a><a href="#">പതിവ് ചോദ്യങ്ങൾ</a></div>
+  </div>
+  <small>ഇത് ഒരു ഡിസൈൻ റീഡിസൈൻ മാതൃകയാണ്. ഉള്ളടക്കം യഥാർത്ഥ പോർട്ടലിൽ നിന്നുള്ളത്.</small>
+</div></footer>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="modal" id="md">
+    <button class="x" data-close aria-label="അടയ്ക്കുക">✕</button>
+    <div id="formView">
+      <h2 id="mt">അപ്ഡേറ്റുകൾ നേടുക</h2>
+      <p>പേരും മൊബൈൽ നമ്പറും നൽകൂ — പുതിയ അറിയിപ്പുകൾ ഞങ്ങൾ അറിയിക്കാം.</p>
+      <form id="f" novalidate>
+        <label for="nm">പേര്</label>
+        <input id="nm" name="name" autocomplete="name" placeholder="നിങ്ങളുടെ പേര്">
+        <div class="err" id="e1"></div>
+        <label for="ph">മൊബൈൽ നമ്പർ</label>
+        <input id="ph" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 അക്ക നമ്പർ" maxlength="14">
+        <div class="err" id="e2"></div>
+        <button class="btn" type="submit">സമർപ്പിക്കുക</button>
+      </form>
+    </div>
+    <div class="ok" id="okView"><b>✓</b><h2>നന്ദി!</h2><p>വിവരങ്ങൾ സ്വീകരിച്ചു.</p></div>
+  </div>
+</div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGsap = typeof gsap !== "undefined";
+  if(hasGsap && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    // one orchestrated hero sequence
+    var tl = gsap.timeline({defaults:{ease:"power3.out"}});
+    tl.from(".hero-card",{y:40,opacity:0,duration:.8})
+      .from(".pill",{y:12,opacity:0,stagger:.07,duration:.4},"-=.4")
+      .from(".hero h1,.hero p,.hero .actions",{y:24,opacity:0,stagger:.12,duration:.6},"-=.3")
+      .from(".disc",{scale:.6,opacity:0,duration:.8,ease:"back.out(1.6)"},"-=.9")
+      .from(".win",{x:-40,opacity:0,duration:.6},"-=.5")
+      .from(".chip",{y:-20,opacity:0,duration:.5},"-=.3")
+      .from(".bell",{scale:0,duration:.5,ease:"back.out(2.4)"},"-=.2");
+    gsap.to(".bell",{rotation:12,transformOrigin:"50% 0%",repeat:-1,yoyo:true,duration:.5,ease:"sine.inOut",repeatDelay:1.6});
+    gsap.to(".disc",{y:-10,repeat:-1,yoyo:true,duration:3,ease:"sine.inOut"});
+    // scroll reveals for the section groups
+    gsap.utils.toArray(".tile,.card,.svc,.ach div").forEach(function(el,i){
+      gsap.from(el,{y:36,opacity:0,duration:.6,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}});
+    });
+  }
+
+  // popup
+  var ov=document.getElementById("ov"),md=document.getElementById("md"),lastFocus=null,shown=false;
+  function open(){
+    if(ov.classList.contains("open"))return;
+    lastFocus=document.activeElement;ov.classList.add("open");
+    if(hasGsap&&!reduce){gsap.fromTo(ov,{opacity:0},{opacity:1,duration:.3});gsap.fromTo(md,{y:40,scale:.94,opacity:0},{y:0,scale:1,opacity:1,duration:.5,ease:"back.out(1.5)"});}
+    setTimeout(function(){document.getElementById("nm").focus()},60);
+  }
+  function close(){
+    function done(){ov.classList.remove("open");if(lastFocus)lastFocus.focus();}
+    if(hasGsap&&!reduce){gsap.to(ov,{opacity:0,duration:.2,onComplete:done});}else done();
+  }
+  setTimeout(function(){if(!shown){shown=true;open();}},20000); // 20 seconds
+  document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",open)});
+  document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",close)});
+  ov.addEventListener("click",function(e){if(e.target===ov)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("open"))close()});
+
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=document.getElementById("nm").value.trim(),p=document.getElementById("ph").value.replace(/[\s-]/g,"").replace(/^(\+91|0)/,"");
+    var e1=document.getElementById("e1"),e2=document.getElementById("e2"),ok=true;
+    e1.textContent=e2.textContent="";
+    if(n.length<2){e1.textContent="പേര് നൽകുക (കുറഞ്ഞത് 2 അക്ഷരം).";ok=false;}
+    if(!/^[6-9]\d{9}$/.test(p)){e2.textContent="സാധുവായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.";ok=false;}
+    if(!ok){if(hasGsap&&!reduce)gsap.fromTo(md,{x:-8},{x:0,duration:.4,ease:"elastic.out(1,.3)"});return;}
+    // TODO: send {name:n, phone:p} to your backend endpoint here
+    document.getElementById("formView").style.display="none";
+    var okv=document.getElementById("okView");okv.style.display="block";
+    if(hasGsap&&!reduce)gsap.from(okv.children,{y:16,opacity:0,stagger:.1,duration:.4});
+    setTimeout(close,2200);
+  });
+})();
+});
+</script>
+</body>
+</html>
