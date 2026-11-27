@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>കേരളം – ഡിജിറ്റൽ പോർട്ടൽ (Redesign)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap">
+<meta name="description" content="Explore digital government services, public updates, citizen resources, and initiatives through the Kerala digital portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"></noscript>
 <style>
 :root{
   --bg:#ffffff;--surface:#fff;--ink:#14161c;--muted:#555b68;--line:#e3e6ec;
@@ -79,7 +83,7 @@ section{padding:40px 0}
 /* news + feature */
 .split{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px}
-.card h3{font-size:1.5rem;margin-bottom:12px}
+.card h2{font-size:1.5rem;margin-bottom:12px}
 .card .meta{font-size:.82rem;color:var(--muted);margin-top:14px}
 .leaders{display:grid;gap:14px;margin-top:20px}
 .leader{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
@@ -109,7 +113,7 @@ section{padding:40px 0}
 
 footer{margin-top:48px;background:#14161c;color:#c9cedb;padding:56px 0 32px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-footer h4{color:#fff;margin:0 0 12px}
+footer h2{color:#fff;margin:0 0 12px}
 footer a{display:block;padding:3px 0;color:#c9cedb}
 footer a:hover{color:#fff}
 footer small{display:block;margin-top:32px;color:#8e95a6}
@@ -172,7 +176,7 @@ footer small{display:block;margin-top:32px;color:#8e95a6}
 
   <section id="govt"><div class="wrap split">
     <div class="card">
-      <h3>പുതിയ വാർത്തകൾ</h3>
+      <h2>പുതിയ വാർത്തകൾ</h2>
       <ul class="news">
         <li>ഇ-ഗവേണൻസ് അവാർഡ്: നാമനിർദേശം ക്ഷണിച്ചു</li>
         <li>എ.പി.ജെ. അബ്ദുൽ കലാം സ്‌കോളർഷിപ്പ്: തീയതി നീട്ടി</li>
@@ -183,7 +187,7 @@ footer small{display:block;margin-top:32px;color:#8e95a6}
       <div class="meta">അവസാനമായി അപ്ഡേറ്റ് ചെയ്തത്: 17-11-2026</div>
     </div>
     <div class="card">
-      <h3>സർക്കാർ</h3>
+      <h2>സർക്കാർ</h2>
       <div class="leaders">
         <div class="leader"><i>ഗ</i><div><small>ഗവർണർ</small>ശ്രീ. ഓം പ്രകാശ് മാഥുർ</div></div>
         <div class="leader"><i>മു</i><div><small>മുഖ്യമന്ത്രി</small>ശ്രീ വി. ഡി. സതീശൻ</div></div>
@@ -217,9 +221,9 @@ footer small{display:block;margin-top:32px;color:#8e95a6}
 
 <footer id="contact"><div class="wrap">
   <div class="fgrid">
-    <div><h4>ബന്ധപ്പെടുക</h4>വൃന്ദാവൻ ഗാർഡൻസ്, പട്ടം പി. ഒ.<br>തിരുവനന്തപുരം - 695004<br>ടെലഫോൺ: +91 471 2525444, 2525430</div>
-    <div><h4>സർക്കാർ ലിങ്കുകൾ</h4><a href="#">കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ</a><a href="#">ടെൿനോപാർക്ക്</a><a href="#">ഐ.ടി. മിഷൻ</a></div>
-    <div><h4>വിവരങ്ങൾ</h4><a href="#">സ്വകാര്യതാ നയം</a><a href="#">നിരാകരണം</a><a href="#">പതിവ് ചോദ്യങ്ങൾ</a></div>
+    <div><h2>ബന്ധപ്പെടുക</h2>വൃന്ദാവൻ ഗാർഡൻസ്, പട്ടം പി. ഒ.<br>തിരുവനന്തപുരം - 695004<br>ടെലഫോൺ: +91 471 2525444, 2525430</div>
+    <div><h2>സർക്കാർ ലിങ്കുകൾ</h2><a href="#">കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ</a><a href="#">ടെൿനോപാർക്ക്</a><a href="#">ഐ.ടി. മിഷൻ</a></div>
+    <div><h2>വിവരങ്ങൾ</h2><a href="#">സ്വകാര്യതാ നയം</a><a href="#">നിരാകരണം</a><a href="#">പതിവ് ചോദ്യങ്ങൾ</a></div>
   </div>
   <small>ഇത് ഒരു ഡിസൈൻ റീഡിസൈൻ മാതൃകയാണ്. ഉള്ളടക്കം യഥാർത്ഥ പോർട്ടലിൽ നിന്നുള്ളത്.</small>
 </div></footer>
@@ -244,9 +248,10 @@ footer small{display:block;margin-top:32px;color:#8e95a6}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+document.addEventListener("DOMContentLoaded", function(){
 (function(){
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasGsap = typeof gsap !== "undefined";
@@ -302,6 +307,7 @@ footer small{display:block;margin-top:32px;color:#8e95a6}
     setTimeout(close,2200);
   });
 })();
+});
 </script>
 </body>
 </html>
